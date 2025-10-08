@@ -1,15 +1,74 @@
 import Navigation from "@/components/Navigation";
-import { Camera, Mail, ExternalLink } from "lucide-react";
+import { Camera, Mail } from "lucide-react";
 import sightBg from "@/assets/sight-bg.jpg";
+import photoSantorini from "@/assets/photo-santorini.jpg";
+import photoFields from "@/assets/photo-fields.jpg";
+import photoLivestock from "@/assets/photo-livestock.jpg";
+import photoSagrada from "@/assets/photo-sagrada.jpg";
+import photoDubai from "@/assets/photo-dubai.jpg";
+import photoVineyard from "@/assets/photo-vineyard.jpg";
+import photoDesert from "@/assets/photo-desert.jpg";
+import photoTorii from "@/assets/photo-torii.jpg";
+import photoMoon from "@/assets/photo-moon.jpg";
 import { Button } from "@/components/ui/button";
 
 const Sight = () => {
-  // Placeholder gallery items - can be replaced with actual photos
-  const galleryItems = Array.from({ length: 6 }, (_, i) => ({
-    id: i + 1,
-    title: `Vision ${i + 1}`,
-    category: i % 2 === 0 ? "Portrait" : "Landscape",
-  }));
+  const galleryItems = [
+    {
+      id: 1,
+      title: "Mediterranean Dreams",
+      description: "Sunlit architecture in pristine white",
+      image: photoSantorini,
+    },
+    {
+      id: 2,
+      title: "From Above",
+      description: "Golden fields painting the earth",
+      image: photoFields,
+    },
+    {
+      id: 3,
+      title: "Life's Rhythm",
+      description: "Nature's patterns from the sky",
+      image: photoLivestock,
+    },
+    {
+      id: 4,
+      title: "Eternal Construction",
+      description: "Faith rendered in stone and time",
+      image: photoSagrada,
+    },
+    {
+      id: 5,
+      title: "Urban Horizons",
+      description: "Where desert meets the skyline",
+      image: photoDubai,
+    },
+    {
+      id: 6,
+      title: "Cultivated Beauty",
+      description: "Vineyard rows dancing across hills",
+      image: photoVineyard,
+    },
+    {
+      id: 7,
+      title: "Desert Spirits",
+      description: "Ephemeral moments in endless sands",
+      image: photoDesert,
+    },
+    {
+      id: 8,
+      title: "Sacred Threshold",
+      description: "Contemplation at the gateway",
+      image: photoTorii,
+    },
+    {
+      id: 9,
+      title: "Celestial Drama",
+      description: "Blood moon in the void",
+      image: photoMoon,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -28,7 +87,7 @@ const Sight = () => {
           <div className="inline-flex p-6 rounded-full bg-accent/20 mb-6 animate-glow-pulse">
             <Camera className="h-12 w-12 text-accent" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent">
+          <h1 className="chalk-heading text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-accent to-secondary bg-clip-text text-transparent">
             Sight
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -44,18 +103,24 @@ const Sight = () => {
             {galleryItems.map((item, index) => (
               <div
                 key={item.id}
-                className="group relative aspect-square bg-card rounded-2xl border border-border overflow-hidden hover:border-accent transition-all duration-500 animate-scale-in cursor-pointer"
+                className="group relative aspect-[4/5] bg-card rounded-2xl border border-border overflow-hidden hover:border-accent transition-all duration-500 animate-scale-in cursor-pointer"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center">
-                    <Camera className="h-12 w-12 text-muted-foreground mb-4 mx-auto group-hover:text-accent transition-colors" />
-                    <h3 className="text-xl font-bold text-foreground">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground mt-2">{item.category}</p>
+                <img 
+                  src={item.image} 
+                  alt={item.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                  <div className="p-6 w-full">
+                    <h3 className="text-xl font-bold text-foreground mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
-                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-all duration-500" />
               </div>
             ))}
           </div>

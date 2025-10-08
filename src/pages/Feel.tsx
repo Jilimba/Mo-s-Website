@@ -38,7 +38,7 @@ const Feel = () => {
           <div className="inline-flex p-6 rounded-full bg-secondary/20 mb-6 animate-glow-pulse">
             <Heart className="h-12 w-12 text-secondary" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+          <h1 className="chalk-heading text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
             Feel
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">

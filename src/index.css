@@ -93,4 +93,29 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground;
   }
+
+  /* Chalkboard heading style */
+  .chalk-heading {
+    font-family: 'Brush Script MT', cursive, 'Segoe Script', sans-serif;
+    text-shadow: 
+      0 1px 0 hsl(0 0% 100% / 0.3),
+      0 2px 3px hsl(0 0% 0% / 0.5);
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+
+  .chalk-heading::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent 0%, 
+      hsl(var(--accent)) 20%, 
+      hsl(var(--accent)) 80%, 
+      transparent 100%);
+    opacity: 0.6;
+  }
 }
