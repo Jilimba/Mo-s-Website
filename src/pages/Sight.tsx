@@ -80,7 +80,7 @@ const Sight = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${sightBg})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background" />
         </div>
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">

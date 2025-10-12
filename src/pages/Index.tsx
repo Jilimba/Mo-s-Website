@@ -39,26 +39,27 @@ const Index = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/30 to-background" />
         </div>
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">
-          <h1 className="chalk-heading text-6xl md:text-8xl font-bold mb-4 text-[#D4A574]">
+          <h1 className="chalk-heading text-6xl md:text-8xl font-bold mb-4 text-white">
             ThroughMo'sEye
           </h1>
-          <p className="text-xl md:text-2xl text-[#C9B39C] mb-8 max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto">
             Experience art through three dimensions: Sound, Sight, and Feel
           </p>
-          <div className="flex flex-col items-center gap-6 mt-auto absolute bottom-20 left-1/2 -translate-x-1/2">
-            <p className="text-[#A0826D] italic">A creative rebellion by Mondhliwehthu</p>
-            <button 
-              onClick={scrollToDimensions}
-              className="cursor-pointer hover:scale-110 transition-transform"
-              aria-label="Scroll to dimensions"
-            >
-              <ArrowRight className="h-8 w-8 animate-bounce text-[#8B6F47] rotate-90" />
-            </button>
-          </div>
+          <button 
+            onClick={scrollToDimensions}
+            className="cursor-pointer hover:scale-110 transition-transform mt-8"
+            aria-label="Scroll to dimensions"
+          >
+            <ArrowRight className="h-8 w-8 animate-bounce text-white rotate-90" />
+          </button>
+        </div>
+        
+        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10">
+          <p className="text-white/80 italic text-lg">A creative rebellion by Mondhliwehthu</p>
         </div>
       </section>
 
