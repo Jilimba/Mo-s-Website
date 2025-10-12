@@ -39,10 +39,10 @@ const Index = () => {
         </div>
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">
-          <h1 className="chalk-heading text-6xl md:text-8xl font-bold mb-6 text-amber-100">
+          <h1 className="chalk-heading text-6xl md:text-8xl font-bold mb-4 text-amber-100">
             ThroughMo'sEye
           </h1>
-          <p className="text-xl md:text-2xl text-amber-50/80 mb-12 max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-amber-50/80 mb-8 max-w-2xl mx-auto">
             Experience art through three dimensions: Sound, Sight, and Feel
           </p>
           <div className="flex flex-col items-center gap-4">
