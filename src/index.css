@@ -8,45 +8,37 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 3%;
-    --foreground: 40 100% 97%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 40 100% 97%;
-
-    --popover: 0 0% 5%;
-    --popover-foreground: 40 100% 97%;
-
-    --primary: 268 70% 55%;
-    --primary-foreground: 40 100% 97%;
-    --primary-glow: 280 80% 70%;
-
-    --secondary: 45 100% 60%;
-    --secondary-foreground: 0 0% 10%;
-
-    --muted: 268 20% 20%;
-    --muted-foreground: 268 10% 65%;
-
-    --accent: 45 100% 60%;
-    --accent-foreground: 0 0% 10%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 268 20% 18%;
-    --input: 268 20% 15%;
-    --ring: 268 70% 55%;
+    --background: 30 15% 12%;
+    --foreground: 35 25% 85%;
+    --card: 30 15% 14%;
+    --card-foreground: 35 25% 85%;
+    --popover: 30 15% 14%;
+    --popover-foreground: 35 25% 85%;
+    --primary: 25 45% 45%;
+    --primary-glow: 30 50% 55%;
+    --primary-foreground: 35 25% 95%;
+    --secondary: 140 25% 40%;
+    --secondary-foreground: 35 25% 95%;
+    --muted: 30 15% 25%;
+    --muted-foreground: 35 15% 60%;
+    --accent: 45 35% 50%;
+    --accent-foreground: 30 15% 12%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 15% 25%;
+    --input: 30 15% 25%;
+    --ring: 25 45% 45%;
 
     --radius: 0.75rem;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(268 70% 55%), hsl(280 80% 70%));
-    --gradient-secondary: linear-gradient(135deg, hsl(45 100% 60%), hsl(30 100% 50%));
-    --gradient-radial: radial-gradient(circle at center, hsl(268 70% 55% / 0.3), transparent 70%);
+    --gradient-primary: linear-gradient(135deg, hsl(25 45% 45%), hsl(30 50% 55%));
+    --gradient-secondary: linear-gradient(135deg, hsl(140 25% 40%), hsl(45 35% 50%));
+    --gradient-radial: radial-gradient(circle at center, hsl(25 45% 45% / 0.3), transparent 70%);
     
     /* Shadows */
-    --shadow-glow: 0 0 40px hsl(268 70% 55% / 0.4);
-    --shadow-elegant: 0 20px 60px -15px hsl(268 70% 55% / 0.5);
+    --shadow-glow: 0 0 40px hsl(25 45% 45% / 0.4);
+    --shadow-elegant: 0 20px 60px -15px hsl(25 45% 45% / 0.5);
     --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
 
     /* Animations */
@@ -55,44 +47,48 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 0 0% 3%;
-    --foreground: 40 100% 97%;
+    --background: 30 15% 12%;
+    --foreground: 35 25% 85%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 40 100% 97%;
+    --card: 30 15% 14%;
+    --card-foreground: 35 25% 85%;
 
-    --popover: 0 0% 5%;
-    --popover-foreground: 40 100% 97%;
+    --popover: 30 15% 14%;
+    --popover-foreground: 35 25% 85%;
 
-    --primary: 268 70% 55%;
-    --primary-foreground: 40 100% 97%;
+    --primary: 25 45% 45%;
+    --primary-foreground: 35 25% 95%;
 
-    --secondary: 45 100% 60%;
-    --secondary-foreground: 0 0% 10%;
+    --secondary: 140 25% 40%;
+    --secondary-foreground: 35 25% 95%;
 
-    --muted: 268 20% 20%;
-    --muted-foreground: 268 10% 65%;
+    --muted: 30 15% 25%;
+    --muted-foreground: 35 15% 60%;
 
-    --accent: 45 100% 60%;
-    --accent-foreground: 0 0% 10%;
+    --accent: 45 35% 50%;
+    --accent-foreground: 30 15% 12%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 268 20% 18%;
-    --input: 268 20% 15%;
-    --ring: 268 70% 55%;
+    --border: 30 15% 25%;
+    --input: 30 15% 25%;
+    --ring: 25 45% 45%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+* {
+  @apply border-border;
+}
 
-  body {
-    @apply bg-background text-foreground;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground;
+}
 
   /* Chalkboard heading style */
   .chalk-heading {
