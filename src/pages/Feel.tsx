@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import { Heart, Sparkles } from "lucide-react";
-import feelBg from "@/assets/feel-bg.jpg";
+import feelBg from "@/assets/photo-fields.jpg";
 
 const Feel = () => {
   const poems = [

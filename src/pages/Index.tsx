@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Music, Camera, Heart, ArrowRight } from "lucide-react";
-import heroImage from "@/assets/hero-eye.jpg";
+import heroImage from "@/assets/photo-dubai.jpg";
 
 const Index = () => {
   const dimensions = [

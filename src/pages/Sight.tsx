@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import { Camera, Mail } from "lucide-react";
-import sightBg from "@/assets/sight-bg.jpg";
+import sightBg from "@/assets/photo-sagrada.jpg";
 import photoSantorini from "@/assets/photo-santorini.jpg";
 import photoFields from "@/assets/photo-fields.jpg";
 import photoLivestock from "@/assets/photo-livestock.jpg";

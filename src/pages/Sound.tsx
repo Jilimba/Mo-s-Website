@@ -1,6 +1,6 @@
 import Navigation from "@/components/Navigation";
 import { Music2, Headphones, Radio } from "lucide-react";
-import soundBg from "@/assets/sound-bg.jpg";
+import soundBg from "@/assets/photo-moon.jpg";
 
 const Sound = () => {
   const projects = [
