@@ -34,9 +34,6 @@ const Index = () => {
     },
   ];
 
-  const scrollToDimensions = () => {
-    document.getElementById('dimensions')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -56,13 +53,13 @@ const Index = () => {
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto">
             Experience the world through my creative outlets
           </p>
-          <button 
-            onClick={scrollToDimensions}
-            className="cursor-pointer hover:scale-110 transition-transform mt-8"
-            aria-label="Scroll to dimensions"
+          <Link 
+            to="/about"
+            className="inline-block cursor-pointer hover:scale-110 transition-transform mt-8"
+            aria-label="Go to About page"
           >
             <ArrowRight className="h-8 w-8 animate-bounce text-white rotate-90" />
-          </button>
+          </Link>
         </div>
         
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10">

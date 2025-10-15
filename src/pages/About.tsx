@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import heroImage from "@/assets/hero-eye.jpg";
+import heroImage from "@/assets/hero-desert.jpg";
 
 const About = () => {
   return (
