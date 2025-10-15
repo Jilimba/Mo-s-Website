@@ -92,17 +92,17 @@ body {
 
   /* Chalkboard heading style */
   .chalk-heading {
-    font-family: 'Courier New', 'Courier', monospace;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
     text-shadow: 
-      1px 1px 2px rgba(255, 255, 255, 0.4),
-      -1px -1px 2px rgba(0, 0, 0, 0.5),
-      2px 2px 4px rgba(0, 0, 0, 0.4),
-      0 0 3px rgba(255, 255, 255, 0.2);
-    letter-spacing: 0.08em;
+      1px 1px 2px rgba(255, 255, 255, 0.3),
+      2px 2px 4px rgba(255, 255, 255, 0.2),
+      -1px -1px 2px rgba(255, 255, 255, 0.1),
+      0 0 30px rgba(255, 255, 255, 0.4);
+    filter: contrast(1.3) brightness(1.2);
+    letter-spacing: 0.02em;
     position: relative;
-    filter: contrast(1.15) brightness(1.05);
-    opacity: 0.98;
-    font-weight: 600;
+    transform: rotate(-2deg);
   }
 
   .chalk-heading::after {

@@ -11,7 +11,7 @@ const About = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-background" />
         </div>
         
         <div className="relative z-10 px-4 max-w-4xl mx-auto animate-fade-in">
@@ -24,10 +24,10 @@ const About = () => {
           </Link>
           
           <h1 className="chalk-heading text-5xl md:text-7xl font-bold mb-8 text-white">
-            About Mondhliwethu
+            About
           </h1>
           
-          <div className="space-y-6 text-lg text-white/90 leading-relaxed">
+          <div className="ml-auto max-w-2xl space-y-6 text-lg text-white/90 leading-relaxed" style={{ transform: 'rotate(1deg)' }}>
             <p>
               Mondhliwethu is a creative visionary who explores the intersection of sound, sight, and feeling through various artistic mediums. This portfolio represents a journey through different dimensions of human experience.
             </p>
