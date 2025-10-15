@@ -1,9 +1,16 @@
 import { Link } from "react-router-dom";
-import { Music, Camera, Heart, ArrowRight } from "lucide-react";
+import { Music, Camera, Heart, ArrowRight, User } from "lucide-react";
 import heroImage from "@/assets/hero-ocean.jpg";
 
 const Index = () => {
   const dimensions = [
+    {
+      title: "About",
+      description: "Learn about Mondhliwethu and the creative vision",
+      icon: User,
+      link: "/about",
+      gradient: "from-[#8B7355] to-[#6B5644]",
+    },
     {
       title: "Sound",
       description: "Music, audio-visual storytelling, and creative news",
@@ -47,7 +54,7 @@ const Index = () => {
             ThroughMo'sEye
           </h1>
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto">
-            Experience art through three dimensions: Sound, Sight, and Feel
+            Experience the world through my creative outlets
           </p>
           <button 
             onClick={scrollToDimensions}
@@ -59,7 +66,7 @@ const Index = () => {
         </div>
         
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10">
-          <p className="text-white/80 italic text-lg">A creative rebellion by Mondhliwehthu</p>
+          <p className="text-white/80 italic text-lg">Umntu Ngumuntu Ngabantu</p>
         </div>
       </section>
 

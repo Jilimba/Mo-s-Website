@@ -1,0 +1,58 @@
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+import heroImage from "@/assets/hero-eye.jpg";
+
+const About = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background" />
+        </div>
+        
+        <div className="relative z-10 px-4 max-w-4xl mx-auto animate-fade-in">
+          <Link 
+            to="/"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-8"
+          >
+            <ArrowLeft className="h-5 w-5" />
+            Back to Home
+          </Link>
+          
+          <h1 className="chalk-heading text-5xl md:text-7xl font-bold mb-8 text-white">
+            About Mondhliwethu
+          </h1>
+          
+          <div className="space-y-6 text-lg text-white/90 leading-relaxed">
+            <p>
+              Mondhliwethu is a creative visionary who explores the intersection of sound, sight, and feeling through various artistic mediums. This portfolio represents a journey through different dimensions of human experience.
+            </p>
+            
+            <p>
+              Through photography, music, and poetry, Mondhliwethu captures moments that speak to the soul, blending technical skill with emotional depth. Each piece is crafted to evoke a response, to make you pause and truly experience the world through a different lens.
+            </p>
+            
+            <p>
+              The philosophy behind this work is rooted in the belief that art should not only be observed but felt—a rebellion against passive consumption and a call to genuine connection with the world around us.
+            </p>
+            
+            <p className="text-white/70 italic mt-8">
+              "Umntu Ngumuntu Ngabantu" - A person is a person through other people
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-16 text-center text-muted-foreground">
+        <p>&copy; 2025 Mondhliwethu. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default About;

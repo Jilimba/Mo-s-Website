@@ -92,12 +92,17 @@ body {
 
   /* Chalkboard heading style */
   .chalk-heading {
-    font-family: 'Brush Script MT', cursive, 'Segoe Script', sans-serif;
+    font-family: 'Courier New', 'Courier', monospace;
     text-shadow: 
-      0 1px 0 hsl(0 0% 100% / 0.3),
-      0 2px 3px hsl(0 0% 0% / 0.5);
-    letter-spacing: 0.02em;
+      1px 1px 2px rgba(255, 255, 255, 0.4),
+      -1px -1px 2px rgba(0, 0, 0, 0.5),
+      2px 2px 4px rgba(0, 0, 0, 0.4),
+      0 0 3px rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.08em;
     position: relative;
+    filter: contrast(1.15) brightness(1.05);
+    opacity: 0.98;
+    font-weight: 600;
   }
 
   .chalk-heading::after {
@@ -106,12 +111,13 @@ body {
     bottom: -8px;
     left: 0;
     width: 100%;
-    height: 2px;
+    height: 3px;
     background: linear-gradient(90deg, 
       transparent 0%, 
-      hsl(var(--accent)) 20%, 
-      hsl(var(--accent)) 80%, 
+      rgba(255, 255, 255, 0.6) 20%, 
+      rgba(255, 255, 255, 0.6) 80%, 
       transparent 100%);
-    opacity: 0.6;
+    opacity: 0.5;
+    filter: blur(0.5px);
   }
 }
