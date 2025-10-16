@@ -27,7 +27,7 @@ const About = () => {
             About
           </h1>
           
-          <div className="ml-auto max-w-2xl space-y-6 text-lg text-white/90 leading-relaxed" style={{ transform: 'rotate(1deg)' }}>
+          <div className="absolute right-8 top-1/2 -translate-y-1/2 max-w-md space-y-6 text-lg text-white/90 leading-relaxed" style={{ transform: 'translateY(-50%) rotate(1deg)' }}>
             <p>
               Mondhliwethu is a creative visionary who explores the intersection of sound, sight, and feeling through various artistic mediums. This portfolio represents a journey through different dimensions of human experience.
             </p>
