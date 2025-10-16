@@ -43,7 +43,7 @@ const Index = () => {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/75 to-background" />
         </div>
         
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in">
