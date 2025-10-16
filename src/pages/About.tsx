@@ -14,35 +14,37 @@ const About = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-background" />
         </div>
         
-        <div className="relative z-10 px-4 max-w-4xl mx-auto animate-fade-in">
-          <Link 
-            to="/"
-            className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-8"
-          >
-            <ArrowLeft className="h-5 w-5" />
-            Back to Home
-          </Link>
-          
-          <h1 className="chalk-heading text-5xl md:text-7xl font-bold mb-8 text-white">
-            About
-          </h1>
-          
-          <div className="absolute right-8 top-1/2 -translate-y-1/2 max-w-md space-y-6 text-lg text-white/90 leading-relaxed" style={{ transform: 'translateY(-50%) rotate(1deg)' }}>
-            <p>
-              Mondhliwethu is a creative visionary who explores the intersection of sound, sight, and feeling through various artistic mediums. This portfolio represents a journey through different dimensions of human experience.
-            </p>
+        <div className="relative z-10 px-4 w-full animate-fade-in">
+          <div className="max-w-6xl mx-auto">
+            <Link 
+              to="/"
+              className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-8"
+            >
+              <ArrowLeft className="h-5 w-5" />
+              Back to Home
+            </Link>
             
-            <p>
-              Through photography, music, and poetry, Mondhliwethu captures moments that speak to the soul, blending technical skill with emotional depth. Each piece is crafted to evoke a response, to make you pause and truly experience the world through a different lens.
-            </p>
+            <h1 className="chalk-heading text-5xl md:text-7xl font-bold mb-16 text-white">
+              About
+            </h1>
             
-            <p>
-              The philosophy behind this work is rooted in the belief that art should not only be observed but felt—a rebellion against passive consumption and a call to genuine connection with the world around us.
-            </p>
-            
-            <p className="text-white/70 italic mt-8">
-              "Umntu Ngumuntu Ngabantu" - A person is a person through other people
-            </p>
+            <div className="ml-auto max-w-xl space-y-6 text-base text-white/90 leading-relaxed" style={{ transform: 'rotate(1deg)' }}>
+              <p>
+                Mondhliwethu is a creative visionary who explores the intersection of sound, sight, and feeling through various artistic mediums. This portfolio represents a journey through different dimensions of human experience.
+              </p>
+              
+              <p>
+                Through photography, music, and poetry, Mondhliwethu captures moments that speak to the soul, blending technical skill with emotional depth. Each piece is crafted to evoke a response, to make you pause and truly experience the world through a different lens.
+              </p>
+              
+              <p>
+                The philosophy behind this work is rooted in the belief that art should not only be observed but felt—a rebellion against passive consumption and a call to genuine connection with the world around us.
+              </p>
+              
+              <p className="text-white/70 italic mt-8">
+                "Umntu Ngumuntu Ngabantu" - A person is a person through other people
+              </p>
+            </div>
           </div>
         </div>
       </section>
