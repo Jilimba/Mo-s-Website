@@ -1,5 +1,8 @@
+import { useState, useCallback } from "react";
 import Navigation from "@/components/Navigation";
+import PhotoLightbox from "@/components/PhotoLightbox";
 import { Camera, Mail } from "lucide-react";
+import { motion } from "framer-motion";
 import sightBg from "@/assets/photo-sagrada.jpg";
 import photoSantorini from "@/assets/photo-santorini.jpg";
 import photoFields from "@/assets/photo-fields.jpg";
@@ -13,6 +16,9 @@ import photoMoon from "@/assets/photo-moon.jpg";
 import { Button } from "@/components/ui/button";
 
 const Sight = () => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
   const galleryItems = [
     {
       id: 1,
@@ -70,6 +76,23 @@ const Sight = () => {
     },
   ];
 
+  const openLightbox = (index: number) => {
+    setCurrentImageIndex(index);
+    setLightboxOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+  };
+
+  const nextImage = useCallback(() => {
+    setCurrentImageIndex((prev) => (prev + 1) % galleryItems.length);
+  }, [galleryItems.length]);
+
+  const prevImage = useCallback(() => {
+    setCurrentImageIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+  }, [galleryItems.length]);
+
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -99,19 +122,30 @@ const Sight = () => {
       {/* Gallery Grid */}
       <section className="py-24 px-4">
         <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-muted-foreground">Click any photo to view fullscreen</p>
+          </div>
+          
           <div className="grid md:grid-cols-3 gap-6 mb-16">
             {galleryItems.map((item, index) => (
-              <div
+              <motion.div
                 key={item.id}
-                className="group relative aspect-[4/5] bg-card rounded-2xl border border-border overflow-hidden hover:border-accent transition-all duration-500 animate-scale-in cursor-pointer"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
+                whileHover={{ y: -8 }}
+                onClick={() => openLightbox(index)}
+                className="group relative aspect-[4/5] bg-card rounded-2xl border border-border overflow-hidden hover:border-accent transition-all duration-500 cursor-pointer"
               >
-                <img 
+                <motion.img 
                   src={item.image} 
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  className="w-full h-full object-cover"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.6 }}
+                  layoutId={`photo-${item.id}`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
                   <div className="p-6 w-full">
                     <h3 className="text-xl font-bold text-foreground mb-2">
                       {item.title}
@@ -121,7 +155,14 @@ const Sight = () => {
                     </p>
                   </div>
                 </div>
-              </div>
+                
+                {/* Subtle overlay hint */}
+                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="p-2 rounded-full bg-white/20 backdrop-blur-sm">
+                    <Camera className="h-4 w-4 text-white" />
+                  </div>
+                </div>
+              </motion.div>
             ))}
           </div>
 
@@ -165,6 +206,16 @@ const Sight = () => {
           </div>
         </div>
       </section>
+
+      {/* Lightbox */}
+      <PhotoLightbox
+        images={galleryItems}
+        currentIndex={currentImageIndex}
+        isOpen={lightboxOpen}
+        onClose={closeLightbox}
+        onNext={nextImage}
+        onPrev={prevImage}
+      />
     </div>
   );
 };
