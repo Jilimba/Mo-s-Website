@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import Navigation from "@/components/Navigation";
 import PhotoLightbox from "@/components/PhotoLightbox";
+import ScrollReveal from "@/components/ScrollReveal";
 import { Camera, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import sightBg from "@/assets/photo-sagrada.jpg";
@@ -122,88 +123,87 @@ const Sight = () => {
       {/* Gallery Grid */}
       <section className="py-24 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-muted-foreground">Click any photo to view fullscreen</p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center mb-12">
+              <p className="text-muted-foreground">Click any photo to view fullscreen</p>
+            </div>
+          </ScrollReveal>
           
           <div className="grid md:grid-cols-3 gap-6 mb-16">
             {galleryItems.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                whileHover={{ y: -8 }}
-                onClick={() => openLightbox(index)}
-                className="group relative aspect-[4/5] bg-card rounded-2xl border border-border overflow-hidden hover:border-accent transition-all duration-500 cursor-pointer"
-              >
-                <motion.img 
-                  src={item.image} 
-                  alt={item.title}
-                  className="w-full h-full object-cover"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.6 }}
-                  layoutId={`photo-${item.id}`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
-                  <div className="p-6 w-full">
-                    <h3 className="text-xl font-bold text-foreground mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">
-                      {item.description}
-                    </p>
+              <ScrollReveal key={item.id} delay={index * 0.05}>
+                <motion.div
+                  whileHover={{ y: -8 }}
+                  onClick={() => openLightbox(index)}
+                  className="group relative aspect-[4/5] bg-card rounded-2xl border border-border overflow-hidden hover:border-accent transition-all duration-500 cursor-pointer"
+                >
+                  <motion.img 
+                    src={item.image} 
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                    whileHover={{ scale: 1.1 }}
+                    transition={{ duration: 0.6 }}
+                    layoutId={`photo-${item.id}`}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end">
+                    <div className="p-6 w-full">
+                      <h3 className="text-xl font-bold text-foreground mb-2">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
-                
-                {/* Subtle overlay hint */}
-                <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="p-2 rounded-full bg-white/20 backdrop-blur-sm">
-                    <Camera className="h-4 w-4 text-white" />
+                  
+                  {/* Subtle overlay hint */}
+                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="p-2 rounded-full bg-white/20 backdrop-blur-sm">
+                      <Camera className="h-4 w-4 text-white" />
+                    </div>
                   </div>
-                </div>
-              </motion.div>
+                </motion.div>
+              </ScrollReveal>
             ))}
           </div>
 
           {/* Services Section */}
-          <div className="bg-card rounded-2xl p-12 border border-border">
-            <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl font-bold text-foreground mb-6">
-                Photography Services
-              </h2>
-              <p className="text-muted-foreground mb-8">
-                Available for portrait sessions, event photography, and creative collaborations. 
-                Let's capture your vision together.
-              </p>
-              
-              <div className="grid md:grid-cols-2 gap-6 mb-8">
-                <div className="p-6 bg-background rounded-xl border border-border">
-                  <h4 className="font-semibold text-foreground mb-2">Portrait Sessions</h4>
-                  <p className="text-sm text-muted-foreground">Personal and professional portraits</p>
+          <ScrollReveal delay={0.2}>
+            <div className="bg-card rounded-2xl p-12 border border-border">
+              <div className="max-w-3xl mx-auto text-center">
+                <h2 className="text-3xl font-bold text-foreground mb-6">
+                  Photography Services
+                </h2>
+                <p className="text-muted-foreground mb-8">
+                  Available for portrait sessions, event photography, and creative collaborations. 
+                  Let's capture your vision together.
+                </p>
+                
+                <div className="grid md:grid-cols-2 gap-6 mb-8">
+                  {[
+                    { title: "Portrait Sessions", desc: "Personal and professional portraits" },
+                    { title: "Event Coverage", desc: "Concerts, gatherings, and special occasions" },
+                    { title: "Creative Projects", desc: "Artistic collaborations and experimental work" },
+                    { title: "Digital Editing", desc: "Post-production and enhancement" },
+                  ].map((service, index) => (
+                    <ScrollReveal key={service.title} delay={0.3 + index * 0.1}>
+                      <div className="p-6 bg-background rounded-xl border border-border">
+                        <h4 className="font-semibold text-foreground mb-2">{service.title}</h4>
+                        <p className="text-sm text-muted-foreground">{service.desc}</p>
+                      </div>
+                    </ScrollReveal>
+                  ))}
                 </div>
-                <div className="p-6 bg-background rounded-xl border border-border">
-                  <h4 className="font-semibold text-foreground mb-2">Event Coverage</h4>
-                  <p className="text-sm text-muted-foreground">Concerts, gatherings, and special occasions</p>
-                </div>
-                <div className="p-6 bg-background rounded-xl border border-border">
-                  <h4 className="font-semibold text-foreground mb-2">Creative Projects</h4>
-                  <p className="text-sm text-muted-foreground">Artistic collaborations and experimental work</p>
-                </div>
-                <div className="p-6 bg-background rounded-xl border border-border">
-                  <h4 className="font-semibold text-foreground mb-2">Digital Editing</h4>
-                  <p className="text-sm text-muted-foreground">Post-production and enhancement</p>
-                </div>
-              </div>
 
-              <Button 
-                className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-6 text-lg"
-              >
-                <Mail className="mr-2 h-5 w-5" />
-                Get In Touch
-              </Button>
+                <Button 
+                  className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-6 text-lg"
+                >
+                  <Mail className="mr-2 h-5 w-5" />
+                  Get In Touch
+                </Button>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
